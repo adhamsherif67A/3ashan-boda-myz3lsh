@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!beluga_sim/
+!beluga_sim/**
+beluga_sim/build/
+beluga_sim/output/
+**/__pycache__/
+**/*.pyc
+beluga_sim/preview*.png

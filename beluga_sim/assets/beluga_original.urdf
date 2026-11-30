@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="float_urdf">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-2.28837790533856E-05 -7.01931448952135E-06 -0.0183420339562331"
+        rpy="0 0 0" />
+      <mass
+        value="6.13915886752606" />
+      <inertia
+        ixx="0.0102239392011748"
+        ixy="2.75758329984457E-07"
+        ixz="5.80050473946131E-09"
+        iyy="0.0110032409838752"
+        iyz="2.91689132042206E-07"
+        izz="0.00527321310030786" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://float_urdf/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 0.35" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://float_urdf/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="pressure sensor_Link">
+    <inertial>
+      <origin
+        xyz="0 0 -0.0120588235294118"
+        rpy="0 0 0" />
+      <mass
+        value="0.00340470103832794" />
+      <inertia
+        ixx="2.94640893813923E-07"
+        ixy="-1.23921995518101E-24"
+        ixz="-1.67285626288765E-23"
+        iyy="2.94640893813923E-07"
+        iyz="-1.00175918069203E-23"
+        izz="7.07226502446797E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://float_urdf/meshes/pressure sensor_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.698039215686274 0.698039215686274 0.698039215686274 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://float_urdf/meshes/pressure sensor_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="pressure sensor_joint"
+    type="fixed">
+    <origin
+      xyz="0.047161 0.016541 -0.08975"
+      rpy="0 0 3.1416" />
+    <parent
+      link="base_link" />
+    <child
+      link="pressure sensor_Link" />
+    <axis
+      xyz="0 0 0" />
+    <dynamics
+      damping="0.1"
+      friction="0.1" />
+  </joint>
+  <link
+    name="motor_Link">
+    <inertial>
+      <origin
+        xyz="-0.000132458181214772 3.15177317094165E-05 0.0615544234871337"
+        rpy="0 0 0" />
+      <mass
+        value="0.0956412978724573" />
+      <inertia
+        ixx="6.88928818942239E-05"
+        ixy="2.65540105664709E-09"
+        ixz="1.01881601866271E-08"
+        iyy="6.8956467478038E-05"
+        iyz="2.44024754997954E-13"
+        izz="1.53244118596438E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://float_urdf/meshes/motor_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://float_urdf/meshes/motor_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="motor_joint"
+    type="continuous">
+    <origin
+      xyz="-0.00015438 -1E-05 0.16375"
+      rpy="0 0 3.1416" />
+    <parent
+      link="base_link" />
+    <child
+      link="motor_Link" />
+    <axis
+      xyz="0 0 1" />
+    <dynamics
+      damping="0.1"
+      friction="0.1" />
+  </joint>
+  <link
+    name="slider_Link">
+    <inertial>
+      <origin
+        xyz="1.61712608672724E-11 1.06933621398243E-11 -0.0152655102766686"
+        rpy="0 0 0" />
+      <mass
+        value="0.086429304773202" />
+      <inertia
+        ixx="0.000155059997931325"
+        ixy="-1.54278859416509E-10"
+        ixz="1.80365750565354E-14"
+        iyy="5.10020562112949E-05"
+        iyz="-1.66974637042879E-13"
+        izz="0.000126210118524634" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://float_urdf/meshes/slider_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0 0 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://float_urdf/meshes/slider_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="slider_joint"
+    type="prismatic">
+    <origin
+      xyz="-2E-05 0 0.10305"
+      rpy="0 0 -1.5708" />
+    <parent
+      link="base_link" />
+    <child
+      link="slider_Link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0"
+      velocity="0" />
+    <dynamics
+      damping="0.1"
+      friction="0.1" />
+  </joint>
+</robot>

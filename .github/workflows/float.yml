@@ -1,0 +1,22 @@
+name: Beluga Docker
+on:
+  push:
+    branches: [Float]
+    paths: ['beluga_sim/**', 'Dockerfile', '.dockerignore', '.github/workflows/float.yml']
+  pull_request:
+    branches: [Float]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-and-test:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build complete Harmonic environment
+        run: docker build --build-arg BELUGA_UID=1000 --build-arg BELUGA_GID=1000 --tag beluga-ci .
+      - name: Test physics, native Arduino runtime and USB serial shim
+        run: docker run --rm --init --network host --cap-drop ALL --security-opt no-new-privileges beluga-ci test

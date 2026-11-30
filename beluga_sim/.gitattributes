@@ -1,0 +1,3 @@
+# Preserve exported CAD bytes; model.json records their original hashes.
+assets/beluga_original.urdf -text -diff
+assets/meshes/*.STL -text -diff

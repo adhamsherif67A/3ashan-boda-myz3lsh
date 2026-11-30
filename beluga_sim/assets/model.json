@@ -1,0 +1,130 @@
+{
+  "links": [
+    {
+      "name": "base_link",
+      "mesh": "base_link.STL",
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        0.35
+      ],
+      "mass_kg": 6.13915886752606
+    },
+    {
+      "name": "pressure sensor_Link",
+      "mesh": "pressure sensor_Link.STL",
+      "rgba": [
+        0.698039215686274,
+        0.698039215686274,
+        0.698039215686274,
+        1.0
+      ],
+      "mass_kg": 0.00340470103832794
+    },
+    {
+      "name": "motor_Link",
+      "mesh": "motor_Link.STL",
+      "rgba": [
+        0.792156862745098,
+        0.819607843137255,
+        0.933333333333333,
+        1.0
+      ],
+      "mass_kg": 0.0956412978724573
+    },
+    {
+      "name": "slider_Link",
+      "mesh": "slider_Link.STL",
+      "rgba": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "mass_kg": 0.086429304773202
+    }
+  ],
+  "joints": [
+    {
+      "name": "pressure sensor_joint",
+      "type": "fixed",
+      "parent": "base_link",
+      "child": "pressure sensor_Link",
+      "xyz": [
+        0.047161,
+        0.016541,
+        -0.08975
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        3.1416
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "motor_joint",
+      "type": "continuous",
+      "parent": "base_link",
+      "child": "motor_Link",
+      "xyz": [
+        -0.00015438,
+        -1e-05,
+        0.16375
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        3.1416
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "slider_joint",
+      "type": "prismatic",
+      "parent": "base_link",
+      "child": "slider_Link",
+      "xyz": [
+        -2e-05,
+        0.0,
+        0.10305
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        -1.5708
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    }
+  ],
+  "source_sha256": {
+    "base_link.STL": "a21e4a0b537e3076f3596ef6d4d44e09b8d1b4a46c05bc7ae3e6d2e91accb060",
+    "pressure sensor_Link.STL": "5bdca5f18c8fddbecdaef1cb6fa0c2c1dc959948d594b5cfe907d5dd0d3b3238",
+    "motor_Link.STL": "b6edb466aa60138b9ee499d2717740ef488ef797af6f24d0a27f1e2a9608dae0",
+    "slider_Link.STL": "6be4e282e58e50c715fadbb7d78859a27556af5d1cfed95aab65cca0f574b3b7"
+  },
+  "mass_kg": 6.324634171210047,
+  "top_z_m": 0.31445199251174927,
+  "bottom_z_m": -0.1755480021238327,
+  "pressure_sensor_z_m": -0.08975,
+  "name": "Beluga",
+  "original_urdf_sha256": "371ebe715814fb4d237cc5ed92767eade644ea7a643e95a33d4df3a9737a007e",
+  "cad_envelope_m": [
+    0.17992527037858963,
+    0.18000000715255737,
+    0.48999999463558197
+  ]
+}
