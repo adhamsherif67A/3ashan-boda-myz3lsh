@@ -21,7 +21,9 @@ RUN bash /usr/local/lib/beluga/install-packages.sh ca-certificates curl gnupg \
        libgl1-mesa-dri libegl1 libxkbcommon-x11-0 xauth \
     && rm -rf /var/lib/apt/lists/* \
     && groupadd --non-unique --gid "${BELUGA_GID}" beluga \
-    && useradd --uid "${BELUGA_UID}" --gid "${BELUGA_GID}" --create-home --shell /bin/bash beluga
+    && useradd --non-unique --uid "${BELUGA_UID}" --gid "${BELUGA_GID}" --create-home --shell /bin/bash beluga \
+    && mkdir -p /opt/beluga \
+    && chown beluga:beluga /opt/beluga
 WORKDIR /opt/beluga
 COPY --chown=beluga:beluga ${BELUGA_SOURCE}/ /opt/beluga/
 USER beluga

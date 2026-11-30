@@ -35,7 +35,7 @@ args=(run --detach --name "$BELUGA_CONTAINER" --init --network host --hostname "
 extra_gids=()
 if ((usb)); then
   # Only USB serial device classes are allowed; /dev remains private.
-  args+=(--user 0 --cap-add MKNOD --cap-add CHOWN --cap-add FOWNER --cap-add SETUID --cap-add SETGID \
+  args+=(--user 0 --cap-add MKNOD --cap-add CHOWN --cap-add FOWNER --cap-add SETUID --cap-add SETGID --cap-add KILL \
     --device-cgroup-rule 'c 166:* rmw' --device-cgroup-rule 'c 188:* rmw' --env BELUGA_USB_HITL=1)
 fi
 if ((software)); then args+=(--env LIBGL_ALWAYS_SOFTWARE=1); fi

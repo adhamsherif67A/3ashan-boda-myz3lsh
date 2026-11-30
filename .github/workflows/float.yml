@@ -17,6 +17,20 @@ jobs:
         with:
           persist-credentials: false
       - name: Build complete Harmonic environment
-        run: docker build --build-arg BELUGA_UID=1000 --build-arg BELUGA_GID=1000 --tag beluga-ci .
+        id: build
+        run: |
+          set -o pipefail
+          docker build --progress=plain --build-arg BELUGA_UID=1000 --build-arg BELUGA_GID=1000 --tag beluga-ci . 2>&1 | tee "$RUNNER_TEMP/beluga-build.log"
+      - name: Report the useful part of a build failure
+        if: ${{ failure() && steps.build.outcome == 'failure' }}
+        run: |
+          python3 - <<'PYTHON'
+          import os
+          from pathlib import Path
+          log=Path(os.environ['RUNNER_TEMP'])/'beluga-build.log'
+          text='\n'.join(log.read_text(errors='replace').splitlines()[-80:])[-12000:]
+          text=text.replace('%','%25').replace('\r','%0D').replace('\n','%0A')
+          print('::error title=Beluga clean image build::'+text)
+          PYTHON
       - name: Test physics, native Arduino runtime and USB serial shim
         run: docker run --rm --init --network host --cap-drop ALL --security-opt no-new-privileges beluga-ci test
