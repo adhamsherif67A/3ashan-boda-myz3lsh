@@ -1,0 +1,30 @@
+
+# Workspace-local optional visual-odometry runtime
+.deps/
+
+/gui/runs/
+/gui/**/__pycache__/
+
+# Generated ROS, simulator and editor state (existing tracked files are unaffected).
+/build/
+/install/
+/log/
+/logs/
+/src/build/
+/src/install/
+/src/log/
+/src/robot_description/export.log
+/.gz/
+/.sdformat/
+/.vscode/
+/.aws/
+/.codex/
+/.agents/
+**/__pycache__/
+*.pyc
+/dist/
+/eeprom.bin
+/mav*.parm
+/mav*.tlog*
+/dumpcore.sh_*.out
+/dumpstack.sh_*.out

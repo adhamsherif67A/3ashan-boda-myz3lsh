@@ -1,0 +1,21 @@
+# Allow only portable source and container tooling into the build context.
+**
+!Dockerfile
+!entrypoint.sh
+!install_geographiclib_datasets.sh
+!commands.txt
+!docker/
+!docker/**
+!src/
+!src/**
+!gui/rov_gui_gst.py
+!gui/mako_station/
+!gui/mako_station/**
+**/__pycache__
+**/*.pyc
+**/build
+**/install
+**/log
+**/logs
+**/export.log
+gui/runs
