@@ -1,0 +1,15 @@
+gui/run_mako_gui.sh
+
+
+
+
+cd ~/Desktop/3ashan-boda-myz3lsh-main
+source /opt/ros/humble/setup.bash
+colcon build --symlink-install --packages-up-to orca_nav2
+source install/setup.bash
+export ROS_DOMAIN_ID=42
+ros2 launch orca_nav2 rov_autonomy.launch.py use_rviz:=true
+
+
+
+
